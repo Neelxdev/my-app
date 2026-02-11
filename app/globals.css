@@ -1,26 +1,263 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+a {
+  text-decoration: none;
+  color: black;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+header {
+  height: 11.5vh;
+  position: fixed;
+  top: -0.1rem;
+  background-color: white;
+  z-index: 100;
+}
+header p {
+  height: 4vh;
+  font-size: small;
+  text-align: center;
+  margin: 0 0 0.5rem 0;
+  padding: 0.2rem;
+  background-color: aquamarine;
+}
+.nav {
+  height: 5vh;
+  width: 100vw;
+
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.nav > button {
+  width: 2rem;
+  height: 2rem;
+  cursor: pointer;
+  border-radius: 50%;
+  outline: none;
+  border: none;
+  box-shadow: 0 0 5px 0 black;
+}
+.nav-style {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+  padding: 1.1rem 0.1rem;
+  width: 92%;
+  margin: 0 0.5rem;
+  height: 5vh;
+  border-radius: 2rem;
+  box-shadow: 0px 0px 2px 0px #000;
+}
+.logo {
+  width: 5%;
+}
+.nav-items {
+  width: 75%;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.nav-buttons {
+  width: 20%;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+.nav-buttons button {
+  background-color: aquamarine;
+  border-radius: 10px;
+  color: white;
+  transition: all 0.2s cubic-bezier(0.445, 0.05, 0.55, 0.95);
+  outline: none;
+  border: none;
+  width: 50%;
+  height: 2rem;
+  box-shadow: 0 0 5px 0 black;
+  cursor: pointer;
+}
+.nav-buttons button:hover {
+  background-color: rgb(106, 228, 188);
+}
+
+.side-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.sidebar-style {
+  height: 65vh;
+  width: 8vw;
+  padding: 2rem;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 10px 0 blanchedalmond;
+  align-items: center;
+  gap: 0.5rem;
+  position: fixed;
+  top: 5rem;
+  left: 0.5rem;
+  z-index: 10;
+  background-color: rgba(45, 206, 206, 0.8);
+}
+
+.hero-section {
+  width: 100vw;
+  height: 70vh;
+  margin-top: 4rem;
+  background-image: url("../public/hero-image.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+}
+
+.hero-text {
+  color: white;
+
+  margin: 0 7.5rem;
+}
+
+.hero-text button {
+  width: 10rem;
+  background-color: aquamarine;
+  height: 3rem;
+  border-radius: 2rem;
+  margin: 1rem 0;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.hero-text button:hover {
+  transform: scale(1.1);
+}
+
+.rectangular-card-style {
+  background-color: white;
+  box-shadow: 0 0 10px 0 black;
+  border-radius: 10px;
+  height: 4rem;
+  min-width: 16rem;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  justify-content: space-between;
+}
+.first-card-content {
+  flex-wrap: wrap;
+  width: 100%;
+  height: 9rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+}
+.first-card {
+  width: 100vw;
+
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  background-color: rgba(184, 248, 227, 0.8);
+}
+
+footer{
+    width: 100vw;
+    padding: 2rem 0;
+    
+    background-color: gray;
+    display: flex;
+    align-items: center;
+    
+    justify-content: space-evenly;
+}
+
+.second-card{
+  width: 100vw;
+  display: flex;
+  padding: 2rem .5rem;
+  align-items: center;
+  justify-content: space-evenly;
+}
+.card2{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 2rem;
+}
+
+.slider-container{
+  position: relative;
+  width: 15rem;
+  overflow: hidden;
+}
+
+.sliding-wrapper{
+  display: flex;
+  transition: transform .5s ease-in-out;
+}
+.card2-components{
+  width: 15rem;
+  flex-shrink: 0;
+ 
+}
+
+.bg-white{
+  background-color: whitesmoke;
+  /* box-shadow: 0 0 10px 0 black; */
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.card2-img{
+  position: relative;
+  width: 100%;
+  height: 10rem;
+}
+
+.card2-text{
+  padding: 2rem;
+  text-align: center;
+}
+
+.dot-indicator{
+  display: flex;
+  gap: .5rem;
+  margin-top: .5rem;
+}
+.card2-button{
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  transition: all .3s;
+  border: none;
+  /* display: flex;
+  gap: 6rem;
+  margin-top: 1rem; */
+}
+
+.bg-blue{
+  background-color: blue;
+  scale: 1.4;
+}
+.bg-gray{
+  background-color: gray;
 }
